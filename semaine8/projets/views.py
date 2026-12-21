@@ -1,8 +1,8 @@
 from django.shortcuts import render
 # dans views.py
-from django.http import HttpResponse
 
+from .models import Projet
 def accueil(request):
-    return HttpResponse("Mes projets")
+    projets = Projet.objects.all()
+    return render(request, "projets/accueil.html", {"projets": projets})
 
-# Create your views here.
